@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gresik Kota Industri | Harmoni Warisan & Inovasi Modern</title>
+    
+    <!-- Google Fonts: Tipografi Modern Geometric & Clean Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* =========================================
+           1. PEWARNAAN & TIPOGRAFI (CSS VARIABLES)
+           ========================================= */
+        :root {
+            /* --bg-primary: #F8FAFC; */
+            --bg-secondary: #FFFFFF;
+            --bg-accent-soft: #FEF3C7;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --navy-industrial: #0F2942;
+            --amber-copper: #D97706;
+            --amber-hover: #B45309;
+            --border-color: #E2E8F0;
+            --card-shadow: 0 10px 25px -5px rgba(15, 41, 66, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #09131E;
+            --bg-secondary: #112236;
+            --bg-accent-soft: #292012;
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --navy-industrial: #1E3A5F;
+            --amber-copper: #F59E0B;
+            --amber-hover: #D97706;
+            --border-color: #1E334D;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .navbar-brand, .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* =========================================
+           2. NAVBAR & HERO SECTION
+           ========================================= */
+        .navbar {
+            background-color: rgba(15, 41, 66, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #FFFFFF !important;
+        }
+
+        .navbar-brand span {
+            color: #F59E0B;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #F59E0B !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, rgba(15, 41, 66, 0.92), rgba(11, 28, 46, 0.88)),
+                        url('https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            color: #FFFFFF;
+            padding-top: 80px;
+            position: relative;
+        }
+
+        .badge-hero {
+            background-color: rgba(245, 158, 11, 0.2);
+            border: 1px solid #F59E0B;
+            color: #FBBF24;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-amber {
+            background-color: var(--amber-copper);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-amber:hover {
+            background-color: var(--amber-hover);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           3. STATISTIK EKONOMI & KARTU EKSPLORASI
+           ========================================= */
+        .stat-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--amber-copper);
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin: 0.25rem;
+            transition: all 0.25s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--amber-copper);
+            color: #FFFFFF;
+            border-color: var(--amber-copper);
+        }
+
+        .explore-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .explore-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .explore-card img {
+            height: 210px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .category-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--amber-copper);
+        }
+
+        /* =========================================
+           4. TIMELINE TRANSFORMASI GRESIK
+           ========================================= */
+        .timeline-box {
+            border-left: 3px solid var(--amber-copper);
+            padding-left: 1.5rem;
+            margin-left: 0.75rem;
+            position: relative;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.95rem;
+            top: 0.25rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--amber-copper);
+            border: 3px solid var(--bg-primary);
+        }
+
+        /* =========================================
+           5. FORM & FOOTER
+           ========================================= */
+        .form-control, .form-select {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.75rem 1rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--amber-copper);
+            box-shadow: 0 0 0 0.2rem rgba(217, 119, 6, 0.25);
+        }
+
+        footer {
+            background-color: #091827;
+            color: #CBD5E1;
+            padding: 3rem 0 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">GRESIK<span>.ID</span></a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="#beranda">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#statistik">Potensi Ekonomi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#eksplorasi">Eksplorasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#transformasi">Transformasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#aspirasi">Kontak</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button id="themeToggle" class="btn btn-outline-warning btn-sm rounded-pill px-3">
+                            <i class="bi bi-moon-stars-fill me-1"></i> Mode Gelap
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="beranda" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="badge-hero">
+                        <i class="bi bi-geo-alt-fill me-1"></i> Kabupaten Gresik, Jawa Timur
+                    </div>
+                    <h1 class="display-4 fw-bold mb-4">
+                        Lebih dari Sekadar Pabrik: <span style="color: #F59E0B;">Wajah Modern</span> & Warisan Budaya Gresik
+                    </h1>
+                    <p class="lead mb-4 text-light opacity-90">
+                        Menjelajahi transformasi salah satu pusat kawasan industri strategis terbesar di Indonesia—tempat di mana teknologi manufaktur masa depan berpadu harmonis dengan pesona Bandar Grissee, sejarah Wali Songo, dan kuliner autentik.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#eksplorasi" class="btn btn-amber">
+                            Jelajahi Potensi Gresik <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                        <a href="#statistik" class="btn btn-outline-light px-4 py-2 d-flex align-items-center rounded-3">
+                            Lihat Data Ekonomi
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- STATISTIK EKONOMI (ANIMATED COUNTER) -->
+    <section id="statistik" class="py-5">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <span class="category-tag">Kekuatan Ekonomi & Industri</span>
+                <h2 class="fw-bold mt-2">Gresik dalam Angka</h2>
+                <p style="color: var(--text-secondary);" class="mx-auto col-lg-7">
+                    Sebagai penyangga utama Gerbangkertosusila, Gresik terus mencatatkan pertumbuhan investasi industri hijau, pelabuhan terintegrasi, dan kawasan ekonomi khusus.
+                </p>
+            </div>
+            <div class="row g-4 text-center">
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <i class="bi bi-building-gear fs-2 text-warning mb-2"></i>
+                        <div class="stat-number" data-target="3000">0</div>
+                        <div class="fw-semibold mt-1">Hektare Kawasan JIIPE</div>
+                        <small style="color: var(--text-secondary);">Kawasan Ekonomi Khusus Terintegrasi</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <i class="bi bi-graph-up-arrow fs-2 text-warning mb-2"></i>
+                        <div class="stat-number" data-target="1500">0</div>
+                        <div class="fw-semibold mt-1">Perusahaan & Industri</div>
+                        <small style="color: var(--text-secondary);">Skala Nasional & Multinasional</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <i class="bi bi-compass fs-2 text-warning mb-2"></i>
+                        <div class="stat-number" data-target="18">0</div>
+                        <div class="fw-semibold mt-1">Kecamatan Strategis</div>
+                        <small style="color: var(--text-secondary);">Termasuk Kepulauan Bawean</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <i class="bi bi-bank2 fs-2 text-warning mb-2"></i>
+                        <div class="stat-number" data-target="539">0</div>
+                        <div class="fw-semibold mt-1">Tahun Sejarah Kota</div>
+                        <small style="color: var(--text-secondary);">Jejak Bandar Dagang Nusantara</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EKSPLORASI MULTI-SISI GRESIK (JQUERY FILTER & MODAL) -->
+    <section id="eksplorasi" class="py-5" style="background-color: var(--bg-accent-soft);">
+        <div class="container py-4">
+            <div class="text-center mb-4">
+                <span class="category-tag">Direktori Informasi</span>
+                <h2 class="fw-bold mt-2">Mengenal Sisi Lain Gresik</h2>
+                <p style="color: var(--text-secondary);">Pilih kategori di bawah untuk melihat perpaduan industri modern, sejarah kota lama, dan budaya lokal.</p>
+                
+                <!-- Filter Buttons -->
+                <div class="mt-4" id="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Semua Kategori</button>
+                    <button class="filter-btn" data-filter="industri">Kawasan Industri</button>
+                    <button class="filter-btn" data-filter="sejarah">Kota Lama & Sejarah</button>
+                    <button class="filter-btn" data-filter="kuliner">Budaya & Kuliner</button>
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="row g-4 mt-2" id="explore-grid">
+                <!-- Item 1: Industri -->
+                <div class="col-lg-4 col-md-6 explore-item" data-category="industri">
+                    <div class="explore-card d-flex flex-column">
+                        <img src="ekspor-4-industri-dari-jiipe-gresik-tembus-rp-1648-t-1795750606774_169.jpeg" alt="KEK JIIPE Gresik">
+                        <div class="p-4 flex-grow-1 d-flex flex-column">
+                            <span class="category-tag mb-1">Kawasan Industri</span>
+                            <h5 class="fw-bold">KEK Gresik (JIIPE)</h5>
+                            <p style="color: var(--text-secondary);" class="small flex-grow-1">
+                                Java Integrated Industrial and Ports Estate—kawasan industri pertama di Indonesia yang terintegrasi langsung dengan pelabuhan laut dalam dan hunian modern.
+                            </p>
+                            <button class="btn btn-sm btn-outline-warning fw-semibold mt-2 btn-detail"
+                                data-title="KEK Gresik (JIIPE)"
+                                data-category="Kawasan Ekonomi Khusus & Pelabuhan"
+                                data-desc="Berlokasi di Manyar, Gresik, JIIPE menjadi magnet investasi global dengan fasilitas smelter tembaga terbesar di dunia, utilitas mandiri ramah lingkungan, serta konektivitas tol dan pelabuhan laut dalam yang memangkas biaya logistik industri secara signifikan.">
+                                Baca Selengkapnya <i class="bi bi-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2: Industri -->
+                <div class="col-lg-4 col-md-6 explore-item" data-category="industri">
+                    <div class="explore-card d-flex flex-column">
+                        <img src="170918_berita_upacara (1) - Copy.jpg" alt="Industri Manufaktur & Kimia">
+                        <div class="p-4 flex-grow-1 d-flex flex-column">
+                            <span class="category-tag mb-1">Kawasan Industri</span>
+                            <h5 class="fw-bold">Sentra Petrokimia</h5>
+                            <p style="color: var(--text-secondary);" class="small flex-grow-1">
+                                Rumah bagi industri strategis nasional penopang ketahanan pangan dan infrastruktur Indonesia dengan penerapan teknologi otomasi hijau.
+                            </p>
+                            <button class="btn btn-sm btn-outline-warning fw-semibold mt-2 btn-detail"
+                                data-title="Sentra Petrokimia & Manufaktur Strategis"
+                                data-category="Industri Berat & Teknologi"
+                                data-desc="Sejak era 1950-an hingga 1970-an, berdirinya pabrik semen dan pupuk berskala nasional menjadikan Gresik tulang punggung pembangunan Indonesia. Kini, kawasan ini bertransformasi menuju energi bersih dan efisiensi industri 4.0.">
+                                Baca Selengkapnya <i class="bi bi-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: Sejarah -->
+                <div class="col-lg-4 col-md-6 explore-item" data-category="sejarah">
+                    <div class="explore-card d-flex flex-column">
+                        <img src="images.jpe" alt="Bandar Grissee">
+                        <div class="p-4 flex-grow-1 d-flex flex-column">
+                            <span class="category-tag mb-1">Kota Lama & Sejarah</span>
+                            <h5 class="fw-bold">Kawasan Heritage Bandar Grissee</h5>
+                            <p style="color: var(--text-secondary);" class="small flex-grow-1">
+                                Jejak kota pelabuhan kosmopolitan masa lampau dengan akulturasi arsitektur Kolonial, Pecinan, Kampung Arab, dan Pribumi yang telah direvitalisasi.
+                            </p>
+                            <button class="btn btn-sm btn-outline-warning fw-semibold mt-2 btn-detail"
+                                data-title="Kawasan Heritage Bandar Grissee"
+                                data-category="Wisata Sejarah & Kota Lama"
+                                data-desc="Terletak di jantung kota tua Gresik (Jalan Basuki Rahmat hingga Jalan AKS Tubun), Bandar Grissee menampilkan bangunan cagar budaya abad ke-18 hingga ke-19 yang kini menjadi ruang publik kreatif, galeri seni, dan pusat wisata sejarah.">
+                                Baca Selengkapnya <i class="bi bi-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4: Sejarah Agama -->
+                <div class="col-lg-4 col-md-6 explore-item" data-category="sejarah">
+                    <div class="explore-card d-flex flex-column">
+                        <img src="a523e_1668570169.jpg" alt="Wisata Religi">
+                        <div class="p-4 flex-grow-1 d-flex flex-column">
+                            <span class="category-tag mb-1">Kota Lama & Sejarah</span>
+                            <h5 class="fw-bold">Poros Sejarah Wali Songo </h5>
+                            <p style="color: var(--text-secondary);" class="small flex-grow-1">
+                                Titik awal penyebaran Islam di Tanah Jawa melalui kompleks Makam Maulana Malik Ibrahim dan Sunan Giri yang dikunjungi jutaan peziarah.
+                            </p>
+                            <button class="btn btn-sm btn-outline-warning fw-semibold mt-2 btn-detail"
+                                data-title="Poros Sejarah & Wisata Religi Wali Songo"
+                                data-category="Warisan Budaya & Spiritual"
+                                data-desc="Gresik memiliki posisi istimewa dalam sejarah Nusantara sebagai pusat dakwah dan pendidikan Islam masa awal melalui Sunan Maulana Malik Ibrahim dan Sunan Giri, yang turut menggerakkan ekonomi UMKM lokal di sekitar kawasan wisata religi.">
+                                Baca Selengkapnya <i class="bi bi-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5: Kuliner -->
+                <div class="col-lg-4 col-md-6 explore-item" data-category="kuliner">
+                    <div class="explore-card d-flex flex-column">
+                        <img src="prxr94j2th8it1u.jpeg" alt="Kuliner Khas Gresik">
+                        <div class="p-4 flex-grow-1 d-flex flex-column">
+                            <span class="category-tag mb-1">Budaya & Kuliner</span>
+                            <h5 class="fw-bold">Nasi Krawu Gresik</h5>
+                            <p style="color: var(--text-secondary);" class="small flex-grow-1">
+                                Kekayaan gastronomi pesisir mulai dari Nasi Krawu berbungkus daun pisang, Otak-otak Bandeng, hingga kue legendaris Pudak berbalut pelepah pinang.
+                            </p>
+                            <button class="btn btn-sm btn-outline-warning fw-semibold mt-2 btn-detail"
+                                data-title="Gastronomi Autentik Kota Pudak"
+                                data-category="Kuliner & Oleh-oleh Khas"
+                                data-desc="Selain dikenal sebagai Kota Industri, Gresik dijuluki Kota Pudak. Kuliner seperti Nasi Krawu dengan serundeng tiga warna dan Bonggolan dari pesisir Sidayu mencerminkan kreativitas masyarakat pesisir dalam mengolah hasil laut dan rempah.">
+                                Baca Selengkapnya <i class="bi bi-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6: Kuliner / Wisata Alam -->
+                <div class="col-lg-4 col-md-6 explore-item" data-category="kuliner">
+                    <div class="explore-card d-flex flex-column">
+                        <img src="images (2).jpe">
+                        <div class="p-4 flex-grow-1 d-flex flex-column">
+                            <span class="category-tag mb-1">Budaya & Kuliner</span>
+                            <h5 class="fw-bold">Pesona Tropis Pulau Bawean</h5>
+                            <p style="color: var(--text-secondary);" class="small flex-grow-1">
+                                Permata tersembunyi di Laut Jawa yang masih bagian dari Kabupaten Gresik, terkenal dengan Danau Kastoba, Pulau Noko, dan Rusa Bawean yang endemik.
+                            </p>
+                            <button class="btn btn-sm btn-outline-warning fw-semibold mt-2 btn-detail"
+                                data-title="Pulau Bawean: Permata Laut Jawa"
+                                data-category="Ekowisata & Budaya Bahari"
+                                data-desc="Berjarak sekitar 80 mil laut di utara Gresik, Pulau Bawean menawarkan keindahan terumbu karang, pasir putih Pulau Gili Noko, serta budaya merantau masyarakat Boyan yang unik dan ramah terhadap wisatawan.">
+                                Baca Selengkapnya <i class="bi bi-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE TRANSFORMASI & ASPIRASI -->
+    <section id="transformasi" class="py-5">
+        <div class="container py-4">
+            <div class="row g-5 align-items-start">
+                <!-- Kolom Kiri: Timeline Sejarah ke Modern -->
+                <div class="col-lg-6">
+                    <span class="category-tag">Jejak Evolusi</span>
+                    <h2 class="fw-bold mt-2 mb-4">Transformasi Gresik dari Masa ke Masa</h2>
+                    <div class="timeline-box">
+                        <div class="timeline-item">
+                            <h6 class="fw-bold text-warning">Abad ke-14 – ke-16 | Bandar Dagang Internasional</h6>
+                            <p style="color: var(--text-secondary);" class="small mb-0">
+                                Gresik tumbuh menjadi salah satu pelabuhan tersibuk di Jawa yang disinggahi pedagang dari Gujarat, Tiongkok, Arab, hingga Nusantara.
+                            </p>
+                        </div>
+                        <div class="timeline-item">
+                            <h6 class="fw-bold text-warning">Era 1957 – 1972 | Fondasi Industrialisasi Nasional</h6>
+                            <p style="color: var(--text-secondary);" class="small mb-0">
+                                Berdirinya pabrik semen modern pertama dan industri pupuk strategis menandai babak baru Gresik sebagai kota industri utama Jawa Timur.
+                            </p>
+                        </div>
+                        <div class="timeline-item">
+                            <h6 class="fw-bold text-warning">Era 2015 – Sekarang | Kawasan Ekonomi Khusus & Smart City</h6>
+                            <p style="color: var(--text-secondary);" class="small mb-0">
+                                Pengembangan KEK JIIPE, hilirisasi industri hijau, serta revitalisasi kawasan kota lama Bandar Grissee menjadikan Gresik kota modern yang tetap berakar pada budaya.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Form Interaktif -->
+                <div class="col-lg-6" id="aspirasi">
+                    <div class="stat-card">
+                        <span class="category-tag">Partisipasi Publik</span>
+                        <h3 class="fw-bold mt-1 mb-3">Bagikan Kesan & Rekomendasi</h3>
+                        <p style="color: var(--text-secondary);" class="small mb-4">
+                            Pernah berkunjung ke Gresik atau punya rekomendasi tempat menarik di kawasan industri dan kota lama? Kirimkan pesan Anda di bawah ini.
+                        </p>
+                        <form id="feedbackForm" novalidate>
+                            <div class="mb-3">
+                                <label for="namaPengunjung" class="form-label fw-semibold small">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="namaPengunjung" placeholder="Contoh: Raka Pratama" required>
+                                <div class="invalid-feedback">Harap masukkan nama Anda.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="asalKota" class="form-label fw-semibold small">Asal Kota</label>
+                                <input type="text" class="form-control" id="asalKota" placeholder="Contoh: Surabaya / Jakarta" required>
+                                <div class="invalid-feedback">Harap masukkan kota asal Anda.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="topikMinat" class="form-label fw-semibold small">Sisi Gresik yang Paling Menarik</label>
+                                <select class="form-select" id="topikMinat">
+                                    <option value="Kawasan Industri & Ekonomi">Kawasan Industri & Ekonomi Modern</option>
+                                    <option value="Kota Lama Bandar Grissee">Kota Lama Bandar Grissee & Sejarah</option>
+                                    <option value="Kuliner & Budaya Lokal">Kuliner Khas & Budaya Lokal</option>
+                                    <option value="Wisata Alam Bawean">Wisata Alam Pulau Bawean</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="pesanUser" class="form-label fw-semibold small">Pesan atau Rekomendasi</label>
+                                <textarea class="form-control" id="pesanUser" rows="3" placeholder="Tuliskan pandangan atau pengalaman Anda tentang Gresik..." required></textarea>
+                                <div class="invalid-feedback">Pesan tidak boleh kosong (minimal 10 karakter).</div>
+                            </div>
+                            <button type="submit" class="btn btn-amber w-100">
+                                <i class="bi bi-send-fill me-2"></i> Kirim Informasi
+                            </button>
+                        </form>
+                        <div id="formAlert" class="alert alert-success mt-3 d-none" role="alert"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DETAIL INFORMASI -->
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background-color: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color);">
+                <div class="modal-header border-bottom-0">
+                    <div>
+                        <span class="category-tag" id="modalCategory">Kategori</span>
+                        <h5 class="modal-title fw-bold mt-1" id="modalTitle">Judul Lokasi</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white bg-light" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="modalDesc" style="color: var(--text-secondary); line-height: 1.7;"></p>
+                </div>
+                <div class="modal-footer border-top-0">
+                    <button type="button" class="btn btn-amber btn-sm" data-bs-dismiss="modal">Tutup Informasi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4 justify-content-between align-items-center">
+                <div class="col-md-6">
+                    <h4 class="text-white fw-bold">GRESIK<span style="color: #F59E0B;">.ID</span></h4>
+                    <p class="small mb-0">
+                        Portal informasi digital mengenai potensi kawasan industri modern, perkembangan ekonomi, sejarah kota lama, dan budaya Kabupaten Gresik, Jawa Timur.
+                    </p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="small mb-1">Proyek Tugas Akhir — Workshop Desain Web</p>
+                    <p class="small text-secondary mb-0">&copy; 2026 Eksplorasi Gresik Kota Industri.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery & Bootstrap 5 JS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // 1. FITUR DARK / LIGHT MODE TOGGLE
+            $('#themeToggle').on('click', function () {
+                const currentTheme = $('html').attr('data-theme');
+                if (currentTheme === 'light') {
+                    $('html').attr('data-theme', 'dark');
+                    $(this).html('<i class="bi bi-sun-fill me-1"></i> Mode Terang');
+                } else {
+                    $('html').attr('data-theme', 'light');
+                    $(this).html('<i class="bi bi-moon-stars-fill me-1"></i> Mode Gelap');
+                }
+            });
+
+            // 2. ANIMATED COUNTER UNTUK STATISTIK EKONOMI
+            let counterTriggered = false;
+            function runCounters() {
+                $('.stat-number').each(function () {
+                    const $this = $(this);
+                    const target = parseInt($this.attr('data-target'));
+                    $({ countNum: 0 }).animate({ countNum: target }, {
+                        duration: 1800,
+                        easing: 'swing',
+                        step: function () {
+                            $this.text(Math.floor(this.countNum).toLocaleString('id-ID'));
+                        },
+                        complete: function () {
+                            $this.text(target.toLocaleString('id-ID') + '+');
+                        }
+                    });
+                });
+            }
+
+            $(window).on('scroll', function () {
+                const statOffset = $('#statistik').offset().top - window.innerHeight + 100;
+                if (!counterTriggered && $(window).scrollTop() > statOffset) {
+                    counterTriggered = true;
+                    runCounters();
+                }
+            });
+
+            // 3. FILTER KATEGORI DINAMIS (JQUERY)
+            $('.filter-btn').on('click', function () {
+                $('.filter-btn').removeClass('active');
+                $(this).addClass('active');
+
+                const filterValue = $(this).attr('data-filter');
+                if (filterValue === 'all') {
+                    $('.explore-item').fadeIn(350);
+                } else {
+                    $('.explore-item').hide();
+                    $('.explore-item[data-category="' + filterValue + '"]').fadeIn(350);
+                }
+            });
+
+            // 4. MODAL DETAIL DINAMIS SAAT TOMBOL DIKLIK
+            const detailModal = new bootstrap.Modal(document.getElementById('detailModal'));
+            $('.btn-detail').on('click', function () {
+                $('#modalTitle').text($(this).data('title'));
+                $('#modalCategory').text($(this).data('category'));
+                $('#modalDesc').text($(this).data('desc'));
+                detailModal.show();
+            });
+
+            // 5. VALIDASI FORMULIR CLIENT-SIDE & FEEDBACK INTERAKTIF
+            $('#feedbackForm').on('submit', function (e) {
+                e.preventDefault();
+                let isValid = true;
+
+                const nama = $('#namaPengunjung').val().trim();
+                const kota = $('#asalKota').val().trim();
+                const topik = $('#topikMinat').val();
+                const pesan = $('#pesanUser').val().trim();
+
+                if (nama === '') {
+                    $('#namaPengunjung').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#namaPengunjung').removeClass('is-invalid').addClass('is-valid');
+                }
+
+                if (kota === '') {
+                    $('#asalKota').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#asalKota').removeClass('is-invalid').addClass('is-valid');
+                }
+
+                if (pesan.length < 10) {
+                    $('#pesanUser').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#pesanUser').removeClass('is-invalid').addClass('is-valid');
+                }
+
+                if (isValid) {
+                    $('#formAlert')
+                        .removeClass('d-none')
+                        .html(`<strong>Terima kasih, ${nama} dari ${kota}!</strong> Masukan Anda mengenai <em>${topik}</em> telah berhasil dicatat.`);
+                    this.reset();
+                    $('.form-control').removeClass('is-valid');
+                }
+            });
+
+            // 6. SMOOTH SCROLLING UNTUK NAVIGASI
+            $('a.nav-link, a.btn-amber').on('click', function (e) {
+                if (this.hash !== '') {
+                    e.preventDefault();
+                    const hash = this.hash;
+                    $('html, body').animate({
+                        scrollTop: $(hash).offset().top - 70
+                    }, 600);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
